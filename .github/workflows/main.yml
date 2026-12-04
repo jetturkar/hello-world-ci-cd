@@ -1,0 +1,38 @@
+
+name: Python CI/CD Pipeline
+
+# Trigger the workflow on push and pull requests
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: Verify Python version
+      - name: Check Python version
+        run: python --version
+
+      # Step 4: Run unit tests
+      - name: Run unit tests
+        run: python -m unittest discover -v
+
+      # Step 5: Run application
+      - name: Run Hello World application
+        run: python hello.py
